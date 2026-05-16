@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:mvc="http://www.springframework.org/schema/mvc" xmlns:jee="http://www.springframework.org/schema/jee"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+		http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd
+		http://www.springframework.org/schema/jee
+	http://www.springframework.org/schema/jee/spring-jee.xsd">
+
+	<context:component-scan base-package="com.capgemini.ip.mavuno" />
+	<context:annotation-config />
+	<jee:jndi-lookup id="smtpHost" jndi-name="smtpHost"
+		expected-type="java.lang.String" lookup-on-startup="true" default-value="smtphost" />
+
+	<jee:jndi-lookup id="smtpPort" jndi-name="smtpPort"
+		default-value="#{new java.lang.Integer(25)}" expected-type="java.lang.Integer" />
+
+	<jee:jndi-lookup id="smtpUser" jndi-name="smtpUser"
+		default-value="un" expected-type="java.lang.String" lookup-on-startup="true" />
+
+	<jee:jndi-lookup id="smtpPassword" jndi-name="smtpPassword"
+		default-value="pwd" expected-type="java.lang.String"
+		lookup-on-startup="true" />
+
+	<jee:jndi-lookup id="emailFrom" jndi-name="emailFrom"
+		default-value="mavuno-admin@capgemini.com" expected-type="java.lang.String"
+		lookup-on-startup="true" />
+	
+	<bean id="mailSender" class="org.springframework.mail.javamail.JavaMailSenderImpl">
+		<property name="host" ref="smtpHost" />
+		<property name="port" ref="smtpPort" />
+		<property name="username" ref="smtpUser" />
+		<property name="password" ref="smtpPassword" />
+	</bean>
+</beans>

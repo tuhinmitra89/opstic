@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xsi:schemaLocation="
+        http://www.springframework.org/schema/beans     
+        http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/context 
+        http://www.springframework.org/schema/context/spring-context.xsd">
+
+	<context:annotation-config/>
+	
+	<bean id="applicationContext"
+		class="com.capgemini.ip.mavuno.utilities.ApplicationContextProvider" />
+
+	<bean id="bCryptPasswordEncoder"
+		class="org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder">
+		<constructor-arg value="10" />
+	</bean>      
+    <bean id="mavunoUtilities" class="com.capgemini.ip.mavuno.utilities.MavunoUtilitiesImpl" />
+    <bean id="encryptionService" class="com.capgemini.ip.mavuno.service.encryption.impl.EncryptionServiceImpl" />
+    <bean id="driverCreatorImpl" class="com.capgemini.ip.mavuno.service.driver.DriverCreatorImpl" />
+    <bean id="driverInstanceCache" class="com.capgemini.ip.mavuno.service.mapbean.DriverInstanceCacheImpl" />
+    <bean id="webPageSnap" class="com.capgemini.ip.mavuno.utilities.WebPageSnap" scope="prototype" />
+</beans>

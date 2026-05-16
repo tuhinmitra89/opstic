@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:util="http://www.springframework.org/schema/util"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans     
+        http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/context 
+        http://www.springframework.org/schema/context/spring-context.xsd
+        http://www.springframework.org/schema/util 
+		http://www.springframework.org/schema/util/spring-util.xsd">
+
+	<context:annotation-config/>
+	<context:component-scan base-package="com.capgemini.ip.mavuno.event.handler" />
+	
+	<import resource="commonBeans.xml" />
+	<bean id="securityCertHandler" class="com.capgemini.ip.mavuno.event.handler.SecurityCertificateHandler"/>
+    
+    <bean id="eventExecutorImpl" class="com.capgemini.ip.mavuno.event.executor.EventExecutorImpl" />
+    
+    <bean id="clickEventHandler" class="com.capgemini.ip.mavuno.event.handler.ClickEventHandler"/>
+    
+    <bean id="enterTextEventHandler" class="com.capgemini.ip.mavuno.event.handler.EnterTextEventHandler"/>
+    
+    <bean id="selectDropDownHandler" class="com.capgemini.ip.mavuno.event.handler.SelectDropDownHandler"/>
+    
+    <bean id="verifyTitleHandler" class="com.capgemini.ip.mavuno.event.handler.VerifyTitleHandler"/>
+    
+    <bean id="goToChildWindowHandler" class="com.capgemini.ip.mavuno.event.handler.GoToChildWindowHandler"/>
+    
+    <bean id="backToParentWindowHandler" class="com.capgemini.ip.mavuno.event.handler.BackToParentWindowHandler"/>
+    
+    <bean id="executeJSHandler" class="com.capgemini.ip.mavuno.event.handler.ExecuteJSHandler"/>
+    
+    <bean id="verifyElementPresentHandler" class="com.capgemini.ip.mavuno.event.handler.VerifyElementPresentHandler"/>
+    
+    <bean id="verifyElementTextPresentHandler" class="com.capgemini.ip.mavuno.event.handler.VerifyElementTextPresentHandler"/>
+    
+    <bean id="submitHandler" class="com.capgemini.ip.mavuno.event.handler.SubmitHandler"/>   
+    
+    <bean id="hoverHandler" class="com.capgemini.ip.mavuno.event.handler.HoverHandler"/>
+    
+    <bean id="scrollHandler" class="com.capgemini.ip.mavuno.event.handler.ScrollHandler"/>
+    
+    <bean id="copyHandler" class="com.capgemini.ip.mavuno.event.handler.CopyHandler"/>
+    
+    <bean id="pasteHandler" class="com.capgemini.ip.mavuno.event.handler.PasteHandler"/>
+    
+    <bean id="browseHandler" class="com.capgemini.ip.mavuno.event.handler.BrowseHandler"/>
+    
+    <bean id="baseURLHandler" class="com.capgemini.ip.mavuno.event.handler.BaseURLHandler"/>
+    
+    <bean id="authenticationPopupHandler" class="com.capgemini.ip.mavuno.event.handler.AuthenticationPopupHandler" scope="prototype" />
+    
+    <bean id="navigateToUrlHandler" class="com.capgemini.ip.mavuno.event.handler.NavigateToUrlHandler"/>
+    
+    <bean id="closeNavigatedUrlHandler" class="com.capgemini.ip.mavuno.event.handler.CloseNavigatedUrlHandler"/>
+    
+    <bean id="alertProcessor" class="com.capgemini.ip.mavuno.event.processor.AlertProcessorImpl"/>
+    
+    <bean id="iFrameProcessor" class="com.capgemini.ip.mavuno.event.processor.IFrameProcessorImpl"/>
+    
+    <bean id="screenShotProcessor" class="com.capgemini.ip.mavuno.event.processor.ScreenShotProcessorImpl"/>
+    
+    <bean id="tabHandler" class="com.capgemini.ip.mavuno.event.handler.TabHandler"/>
+    
+    <bean id="enterKeyHandler" class="com.capgemini.ip.mavuno.event.handler.EnterKeyHandler"/>
+    
+    <bean id="verifyElementTextContainHandler" class="com.capgemini.ip.mavuno.event.handler.VerifyElementTextContainHandler"/>
+    
+   <bean id="focusOutHandler" class="com.capgemini.ip.mavuno.event.handler.FocusOutHandler"/>
+   
+   <bean id="failureCheckHandler" class="com.capgemini.ip.mavuno.event.handler.FailureCheckHandler"/>
+
+	<bean id="enterTextandTabHandler" class="com.capgemini.ip.mavuno.event.handler.EnterTextandTabHandler"/>
+	
+	<bean id="checkBoxHandler" class="com.capgemini.ip.mavuno.event.handler.CheckBoxEventHandler"/>
+	
+	<bean id="backEventHandler" class="com.capgemini.ip.mavuno.event.handler.BackEventHandler"/>
+	
+	<bean id="dragEventHandler" class="com.capgemini.ip.mavuno.event.handler.DragEventHandler"/>
+	
+	<bean id="dropEventHandler" class="com.capgemini.ip.mavuno.event.handler.DropEventHandler"/>
+</beans>

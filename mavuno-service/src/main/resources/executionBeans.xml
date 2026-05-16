@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:util="http://www.springframework.org/schema/util"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans     
+        http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/context 
+        http://www.springframework.org/schema/context/spring-context.xsd
+        http://www.springframework.org/schema/util 
+		http://www.springframework.org/schema/util/spring-util.xsd">
+
+	<context:annotation-config />
+	<import resource="jndi-lookup.xml" />
+
+	<bean id="domSanitizer" class="com.capgemini.ip.mavuno.service.dom.DomSanitizer" />
+	<bean id="domComparator" class="com.capgemini.ip.mavuno.service.dom.DomComparator" />
+	<bean id="domAnalyzer" class="com.capgemini.ip.mavuno.service.dom.DomAnalyzer" />
+	<bean id="elementHighlighter" class="com.capgemini.ip.mavuno.utilities.ElementHighlighter" />
+
+
+	<bean id="executionBean"
+		class="com.capgemini.ip.mavuno.service.bean.executor.ExecutionBean" />
+
+	<bean id="testSteps" class="com.capgemini.ip.mavuno.service.bean.node.TestStep"
+		scope="prototype" />
+
+	<bean id="selectedBrowserOS"
+		class="com.capgemini.ip.mavuno.service.bean.executor.SelectedBrowserOS" />
+
+	<bean id="htmlReportWriter" class="com.capgemini.ip.mavuno.utilities.HTMLReportWriter" />
+	
+	<bean id="excelReportWriter" class="com.capgemini.ip.mavuno.utilities.ExcelReportWriter" />
+
+	<bean id="executionDetailsBO"
+		class="com.capgemini.ip.mavuno.service.execution.ExecutionDetailsBO" />
+
+	<bean id="testSuiteReader" class="com.capgemini.ip.mavuno.utilities.TestSuiteReader" />
+
+	<bean id="mavunoEmailService"
+		class="com.capgemini.ip.mavuno.service.email.impl.MavunoEmailServiceImpl">
+		<property name="mailSender" ref="mailSender" />
+		<property name="emailFrom" ref="emailFrom"></property>
+		 <property name="velocityEngine" ref="velocityEngine"/>
+	</bean>
+	<bean id="velocityEngine"
+		class="org.springframework.ui.velocity.VelocityEngineFactoryBean">
+		<property name="velocityProperties">
+			<value>
+				resource.loader=class
+				class.resource.loader.class=org.apache.velocity.runtime.resource.loader.ClasspathResourceLoader
+			</value>
+		</property>
+	</bean>
+
+
+	<!-- <bean id="executorFactory" class="com.capgemini.ip.mavuno.service.executor.ExecutorFactory"> 
+		<property name="executorsMap" ref="executorsMap"/> </bean> <bean class="org.springframework.beans.factory.config.CustomScopeConfigurer"> 
+		<property name="scopes"> <map> <entry key="thread"> <bean class="org.springframework.context.support.SimpleThreadScope"/> 
+		</entry> </map> </property> </bean> <util:map id="executorsMap" value-type="com.capgemini.ip.mavuno.service.executor.Executor"> 
+		<entry key="TEST_SCRIPT_TYPE_FUNCTIONAL" value-ref="functionalExecutor" /> 
+		<entry key="TEST_SCRIPT_TYPE_UI" value-ref="uiExecutor" /> </util:map> <bean 
+		id="functionalExecutor" class="com.capgemini.ip.mavuno.service.executor.impl.FunctionalExecutor" 
+		scope="thread"/> <bean id="uiExecutor" class="com.capgemini.ip.mavuno.service.executor.impl.UIExecutor" 
+		scope="thread"/> -->
+</beans>

@@ -1,0 +1,18 @@
+ul>li:hover {
+background-color: #e3e3e3;
+}
+.li_tutorialCustom{
+	list-style-type: none;  border-top: 0;  border-bottom: 1px solid #ddd;  padding: 10px 15px;  margin: 0;  display: inline-block;  width: 100%;
+}
+.customArrow {
+color: #3bbaba;
+font-style: normal;
+font-weight: 400;
+font-size: 1.0em;
+line-height: 1;
+position: absolute;
+left: 1200px;
+}
+.customTopLi{
+	list-style-type: none;border-top: 1px solid #ddd;padding: 10px 15px;margin-bottom: -1px;
+}

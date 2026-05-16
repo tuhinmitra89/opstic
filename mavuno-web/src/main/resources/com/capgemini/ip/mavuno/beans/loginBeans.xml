@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="
+        http://www.springframework.org/schema/beans     
+        http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+	<bean id="loginValidator"
+		class="com.capgemini.ip.mavuno.validator.authorization.LoginValidator" />
+	<bean id="organizationValidator"
+		class="com.capgemini.ip.mavuno.validator.authorization.OrganizationValidator" />
+	<bean id="subOrganizationValidator"
+		class="com.capgemini.ip.mavuno.validator.authorization.SubOrganizationValidator" />
+	<bean id="contractValidator"
+		class="com.capgemini.ip.mavuno.validator.authorization.ContractValidator" />
+
+</beans>

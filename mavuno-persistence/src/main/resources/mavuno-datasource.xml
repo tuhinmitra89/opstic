@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:p="http://www.springframework.org/schema/p" xmlns:tx="http://www.springframework.org/schema/tx"
+	xmlns:aop="http://www.springframework.org/schema/aop"
+	xmlns:jee="http://www.springframework.org/schema/jee"
+	xmlns:util="http://www.springframework.org/schema/util"
+	xsi:schemaLocation="http://www.springframework.org/schema/beans 
+	http://www.springframework.org/schema/beans/spring-beans.xsd
+	http://www.springframework.org/schema/context 
+	http://www.springframework.org/schema/context/spring-context.xsd
+	http://www.springframework.org/schema/tx
+	http://www.springframework.org/schema/tx/spring-tx.xsd
+	http://www.springframework.org/schema/aop
+	http://www.springframework.org/schema/aop/spring-aop.xsd
+	http://www.springframework.org/schema/jee
+	http://www.springframework.org/schema/jee/spring-jee.xsd
+	http://www.springframework.org/schema/util 
+	http://www.springframework.org/schema/util/spring-util.xsd">
+
+	<context:annotation-config/>
+ 
+	<jee:jndi-lookup id="SchemaName"
+		jndi-name="SchemaName" 
+		expected-type="java.lang.String" lookup-on-startup="true" />
+		
+	<jee:jndi-lookup id="Dialect"
+		jndi-name="Dialect" 
+		expected-type="java.lang.String" lookup-on-startup="true" />
+
+	<jee:jndi-lookup id="dataSource" 
+			jndi-name="java:comp/env/jdbc/MavunoDB" 
+			resource-ref="true" cache="true"
+			lookup-on-startup="true" />
+	
+ 	<bean id="sessionFactory"
+		class="org.springframework.orm.hibernate3.annotation.AnnotationSessionFactoryBean">
+
+		<property name="dataSource">
+			<ref bean="dataSource" />
+		</property>
+		<property name="packagesToScan" value="com.capgemini.ip.mavuno.persistance.entity" />
+
+		<property name="hibernateProperties">
+	  		<util:map>
+	  		 	<entry key="hibernate.dialect" >
+	  		 	 	<ref bean="Dialect" />
+	  		 	</entry>
+	  		 	<entry key="hibernate.default_schema" >
+	  		 	 	<ref bean="SchemaName" />
+	  		 	</entry>
+	  		 	<!-- <entry key="hibernate.format_sql" value="true"/>
+	  		 	<entry key="hibernate.use_sql_comments" value="true"/>
+	  		 	<entry key="hibernate.show_sql" value="true"  /> -->
+				<entry key="hibernate.connection.zeroDateTimeBehavior" value="convertToNull" />
+				<!-- <entry key="hibernate.maxActive" value="200" />
+				<entry key="hibernate.maxIdle" value="200" />
+				<entry key="hibernate.minIdle" value="0" /> -->
+				<entry key="hibernate.initialSize" value="20" />
+			</util:map> 
+		</property>
+
+		<property name="annotatedClasses">
+			<list>
+				<value>com.capgemini.ip.mavuno.persistence.entity.Execution</value>
+				<value>com.capgemini.ip.mavuno.persistence.entity.Batch</value>
+				<value>com.capgemini.ip.mavuno.persistence.entity.StepDOM</value>
+				<value>com.capgemini.ip.mavuno.persistence.entity.User</value>
+				<value>com.capgemini.ip.mavuno.persistence.entity.Role</value>
+				<value>com.capgemini.ip.mavuno.persistence.entity.Organization</value>
+				<value>com.capgemini.ip.mavuno.persistence.entity.SubOrganization</value>
+				<value>com.capgemini.ip.mavuno.persistence.entity.ExecutionDetails</value>
+				<value>com.capgemini.ip.mavuno.persistence.entity.WaittimeConfig</value>
+				<value>com.capgemini.ip.mavuno.persistence.entity.TestCaseDetails</value>
+				<value>com.capgemini.ip.mavuno.persistence.entity.AlmSetting</value>
+				<value>com.capgemini.ip.mavuno.persistence.entity.Registration</value>
+				<value>com.capgemini.ip.mavuno.persistence.entity.Devices</value>
+				<value>com.capgemini.ip.mavuno.persistence.entity.Grid</value>
+				<value>com.capgemini.ip.mavuno.persistence.entity.ErrorKeywords</value>
+				<value>com.capgemini.ip.mavuno.persistence.entity.DefectFields</value>
+			</list>
+		</property>
+
+	</bean>
+ 
+	<bean id="txManager"
+    class="org.springframework.orm.hibernate3.HibernateTransactionManager">
+      <property name="sessionFactory" ref="sessionFactory" />
+   </bean>
+		
+</beans>

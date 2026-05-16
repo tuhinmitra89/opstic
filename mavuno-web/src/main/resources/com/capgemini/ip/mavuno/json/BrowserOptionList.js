@@ -1,0 +1,41 @@
+{
+"Windows 8":[
+             {"browserName":"Chrome","browserVersion":"32,33,34,35,36,37,38,39,40,41,42,43,44,45,46"},
+             {"browserName":"FireFox","browserVersion":"26,27,28,29,30,31,32,33,34,35,36,37,38,39,40"},
+             {"browserName":"InternetExplorer","browserVersion":"10,11"}
+             ],
+ "Windows 7":[
+             {"browserName":"Chrome","browserVersion":"32,33,34,35,36,37,38,39,40,41,42,43,44,45,46"},
+             {"browserName":"FireFox","browserVersion":"26,27,28,29,30,31,32,33,34,35,36,37,38,39,40"},
+             {"browserName":"InternetExplorer","browserVersion":"8,9,10,11"}
+             ],
+ "Windows XP":[
+             {"browserName":"Chrome","browserVersion":"32,33,34,35,36,37,38,39,40,41,42,43,44,45,46"},
+             {"browserName":"FireFox","browserVersion":"26,27,28,29,30,31,32,33,34,35,36,37,38,39,40"},
+             {"browserName":"InternetExplorer","browserVersion":"7,8"}
+             ],
+ "Linux":[
+         {"browserName":"Chrome","browserVersion":"32,33,34,35,36,37,38,39,40,41,42,43,44,45,46"},
+         {"browserName":"FireFox","browserVersion":"26,27,28,29,30,31,32,33,34,35,36,37,38,39,40"}
+         ],
+ "Mac":[
+       {"browserName":"Chrome","browserVersion":"32,33,34,35,36,37,38,39,40,41,42,43,44,45,46"},
+       {"browserName":"FireFox","browserVersion":"26,27,28,29,30,31,32,33,34,35,36,37,38,39,40"},
+       {"browserName":"Safari","browserVersion":"5,6,7,8,9"}
+       ],
+ "Mountain_Lion":[
+           {"browserName":"Chrome","browserVersion":"32,33,34,35,36,37,38,39,40,41,42,43,44,45,46"},
+           {"browserName":"FireFox","browserVersion":"26,27,28,29,30,31,32,33,34,35,36,37,38,39,40"},
+           {"browserName":"Safari","browserVersion":"5,6,7,8"}
+           ],  
+ "Mavericks":[
+           {"browserName":"Chrome","browserVersion":"32,33,34,35,36,37,38,39,40,41,42,43,44,45,46"},
+           {"browserName":"FireFox","browserVersion":"26,27,28,29,30,31,32,33,34,35,36,37,38,39,40"},
+           {"browserName":"Safari","browserVersion":"5,6,7,8"}
+           ],
+ "Yosemite":[
+           {"browserName":"Chrome","browserVersion":"32,33,34,35,36,37,38,39,40,41,42,43,44,45,46"},
+           {"browserName":"FireFox","browserVersion":"26,27,28,29,30,31,32,33,34,35,36,37,38,39,40"},
+           {"browserName":"Safari","browserVersion":"5,6,7,8"}
+           ]
+}

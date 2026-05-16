@@ -1,0 +1,128 @@
+{#functionalSummaryChunk}
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link type="text/css" href="../../pages/css/themes/ui-lightness/jquery-ui-1.10.4.custom.css" rel="Stylesheet" />
+<link type="text/css" href="../../pages/css/myStyle.css" rel="Stylesheet" />
+<script type="text/javascript" src="../../pages/js/jquery-1.6.2.min.js"></script>
+<script type="text/javascript" src="../../pages/js/jquery-ui-1.10.4.custom.min.js"></script>
+<script type="text/javascript" src="../../pages/js/my.js"></script>
+</head>
+<script type="text/javascript">
+	$(document).ready(function() {
+		$("#tabs_environment,#tabs_plan,#tabs_set,#set_content_tabs").tabs({
+			selected : 0,
+			deselectable : true
+		});
+		$("button", ".btn").button();
+		$("button", ".plan_step_list").button();
+		$("#tabs_plan").hide();
+		$("#tabs_set").hide();
+		$("#dialog").dialog({
+			autoOpen : false,
+			modal : true,
+			buttons : {
+				Store : function() {
+					return;
+				}
+			},
+			dialogClass : 'f2',
+			resizable : true,
+			show : 'slide',
+			height : 120
+		});
+	});
+</script>
+
+<body>
+	<div class="page_container">
+		<div class="head">
+			<table width="100%">
+				<tr>
+					<td align="left"><img alt="Capgemini" src="../../pages/images/logo160.gif"></td>
+					<td style="padding-left:100px;"><img alt="Optik" src="../../pages/images/optik.png"></td>
+					<td align="right"><img style="padding-bottom:10px;" alt="TCOE" src="../../pages/images/TCOE.png"></td>
+				</tr>
+			</table>
+		</div>
+		<div class="content">
+			<table class="content_table" cellpadding="0" cellspacing="0">
+				<tr>
+					<td valign="top"><div class="right_content">
+							<div id="tabs_environment">
+								<ul>
+									<li><a href="#tabs-set-2" class="f2">Execution Report
+									</a></li>
+								</ul>
+								<div id="tabs-set-1" class="f2">
+									<div style="margin-top: 10px;">
+										<table id="set_table" width="100%" class="f2" cellpadding=""
+											cellspacing="10">
+											<tr><td colspan="8" align = "center"><b><u>EXECUTION SUMMARY</u></b></td></tr>
+											<tr>
+												<td align = "center"><b>TestCase Name</b></td>
+												<td align = "center"><b>Excel Name</b></td>
+												<td align = "center"><b>Execution Date</b></td>
+												<td align = "center"><b>Execution Start Time</b></td>
+												<td align = "center"><b>Execution End Time</b></td>
+												<td align = "center"><b>Reference OS</b></td>
+												<td align = "center"><b>Reference Browser</b></td>
+												<td align = "center"><b>Form Factor</b></td>
+											</tr>
+											<tr class="list_table_tr">
+												<td align = "center">{$testCaseName}</td>
+												<td align = "center">{$excelName}</td>
+												<td align = "center">{$startDate}</td>
+												<td align = "center">{$startTime}</td>
+												<td align = "center">{$endTime}</td>
+												<td align = "center">{$referenceOS}</td>
+												<td align = "center">{$referenceBrowser}</td>
+												<td align = "center">{$formFactor}</td>
+											</tr>
+											<tr><td colspan="8" align = "center"><b><u>EXECUTION STATISTICS</u></b></td></tr>
+											<tr>
+												<td align = "center"><b>Total</b></td>
+												<td align = "center"><b>Completed</b></td>
+												<td align = "center"><b>Exception</b></td>
+												<td align = "center" colspan="2"><b>Completed With Exception</b></td>
+												<td align = "center"><b>Killed</b></td>
+												<td align = "center" colspan="2"><b>Success Rate</b></td>
+											</tr>
+											<tr class="list_table_tr">
+												<td align = "center"><font color="Blue">{$totalBrowsers}</td>
+												<td align = "center"><font color="Green">{$browsersCompleted}</td>
+												<td align = "center"><font color="Red">{$browsersException}</td>
+												<td align = "center" colspan="2"><font color="Red">{$browsersCompletedWithException}</td>
+												<td align = "center"><font color="Red">{$browsersKilled}</td>												
+												<td align = "center" colspan="2"><font color="Green">{$successRate}</td>
+											</tr>
+											{.if ($technicalException) }											
+											<tr class="list_table_tr">
+											<td><a href='Error_Technical.log'><b>{$technicalException}</b></a></td>											
+											</tr>
+											{/if}										
+											<tr><td colspan="8" align = "center"><b><u>EXECUTION DETAILS</u></b></td></tr>
+											<tr class="list_table_tr">
+												<td align = "center" colspan="2"><b>Operating System</b></td>
+												<td align = "center"><b>Target Browser</b></td>
+												<td align = "center"><b>Result Status</b></td>
+												<td align = "center" colspan="2"><b>Description</b></td>
+												<td align = "center" colspan="2"><b>Details</b></td>
+											</tr>
+											{.loop in $list as $item}	
+													<tr class="list_table_tr">{$item}</tr>
+											{/loop}
+										</table>
+									</div>
+								</div>
+							</div>
+						</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+</body>
+</html>
+{#}

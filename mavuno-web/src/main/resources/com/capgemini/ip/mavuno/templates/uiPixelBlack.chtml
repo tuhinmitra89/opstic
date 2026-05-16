@@ -1,0 +1,53 @@
+{#uiPixelBlackChunk}
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link type="text/css" href="../../../pages/css/themes/ui-lightness/jquery-ui-1.10.4.custom.min.css" rel="Stylesheet" />
+<link rel="text/css" href="../../../pages/css/themes/ui-lightness/jquery.ui.theme.css">
+<link rel="text/css" href="../../../pages/css/themes/ui-lightness/jquery.ui.slider.css">
+<link type="text/css" href="../../../pages/css/myStyle.css" rel="Stylesheet" />
+<script type="text/javascript" src="../../../pages/js/jquery-1.6.2.min.js"></script>
+<script type="text/javascript" src="../../../pages/js/jquery-ui-1.10.4.custom.min.js"></script>
+<script type="text/javascript" src="../../../pages/js/my.js"></script>
+<script type="text/javascript" src="../../../pages/js/jquery.ui.core.js"></script>
+<script type="text/javascript" src="../../../pages/js/jquery.ui.widget.js"></script>
+<script type="text/javascript" src="../../../pages/js/jquery.ui.mouse.js"></script>
+<script type="text/javascript" src="../../../pages/js/jquery.ui.slider.js"></script>
+</head>
+</head>
+
+<body>
+
+<div id="container" style="margin-left: 100px;width: 1200px; height: 700px;	margin: 0 auto;	padding: 20px;-moz-border-radius: 3px;????border-radius: 3px;">
+<div style="display:inline-block; overflow: auto; width: 600px;" id="referenceOs" class="f2"><b>Reference OS : </b>{$referenceOs}</div><div align=right style="display:inline-block; overflow: auto; width: 600px;" id="targetOs" class="f2"><b>Target OS : </b>{$targetOs}</div>
+<div style="display:inline-block; overflow: auto; width: 600px;" id="referenceBrowser" class="f2"><b>Reference Browser : </b>{$referenceBrowser}</div><div align=right style="display:inline-block; overflow: auto; width: 600px;" id="targetBrowser" class="f2"><b>Target Browser : </b>{$targetBrowser}</div>
+<div style="display:inline-block; overflow: auto; width: 600px;" id="referenceFormFactor" class="f2"><b>Reference Form Factor : </b>{$formFactor}</div><div align=right style="display:inline-block; overflow: auto; width: 600px;" id="targetFormFactor" class="f2"><b>Target Form Factor : </b>{$formFactor}</div>
+<br><br><br>
+<table style="width:100%">
+  <tr>
+    <th colspan="6">Pixel By Pixel Comparison</td> <br>   <br>
+  </tr>
+  <tr>
+    <td><input style="display:inline-block;" type="radio" id="1" name="radio" onclick="changeImage('1');"></input></td>
+    <td><input style="display:inline-block;" type="radio" id="2" name="radio" onclick="changeImage('2');"></input></td>
+    <td><input style="display:inline-block;" type="radio" id="3" name="radio" onclick="changeImage('3');"></input></td>
+    <td><input style="display:inline-block;" type="radio" id="4" name="radio" onclick="changeImage('4');"></input></td>
+    <td><input style="display:inline-block;" type="radio" id="5" name="radio" onclick="changeImage('5');"></input></td>
+    <td><input style="display:inline-block;" type="radio" id="6" name="radio" onclick="changeImage('6');"></input></td>
+  </tr>  
+</table>
+<br><br>
+<div style="display:inline-block; visibility: visible; overflow: auto; height: 600px; width: 1200px;"><img  id="image" src="{$pixelImg}"></img></div>
+
+<script type="text/javascript"> 
+function changeImage(eleId){
+var source = document.getElementById ( "image" ).getAttribute("src");
+source = source.slice(0, source.lastIndexOf("_"));
+document.getElementById ( "image" ).setAttribute("src", source+"_"+eleId+".png");
+}
+</script>
+
+</body>
+</html>
+{#}

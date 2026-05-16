@@ -1,0 +1,154 @@
+{#uiComparisionChunk}
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link type="text/css" href="../../../../../pages/css/themes/ui-lightness/jquery-ui-1.10.4.custom.min.css" rel="Stylesheet" />
+<link rel="text/css" href="../../../../../pages/css/themes/ui-lightness/jquery.ui.theme.css">
+<link rel="text/css" href="../../../../../pages/css/themes/ui-lightness/jquery.ui.slider.css">
+<link type="text/css" href="../../../../../pages/css/myStyle.css" rel="Stylesheet" />
+<script type="text/javascript" src="../../../../../pages/js/jquery-1.6.2.min.js"></script>
+<script type="text/javascript" src="../../../../../pages/js/jquery-ui-1.10.4.custom.min.js"></script>
+<script type="text/javascript" src="../../../../../pages/js/my.js"></script>
+<script type="text/javascript" src="../../../../../pages/js/jquery.ui.core.js"></script>
+<script type="text/javascript" src="../../../../../pages/js/jquery.ui.widget.js"></script>
+<script type="text/javascript" src="../../../../../pages/js/jquery.ui.mouse.js"></script>
+<script type="text/javascript" src="../../../../../pages/js/jquery.ui.slider.js"></script>
+</head>
+</head>
+
+<body onload = "clickDefault();">
+<div id="siderContainer" style="margin-left: 400px;width: 500px;	margin: 0 auto;	padding: 5px;-moz-border-radius: 3px;????border-radius: 3px;">
+<p>
+	<label for="amount">Side to zoom the images. (20px increment)</label>
+	<input type="text" id="amount" style="border:0; color:#f6931f; font-weight:bold;" />
+</p>
+<div id="slider"></div>
+</div>
+<div id="container" style="margin-left: 100px;width: 960px; height: 700px;	margin: 0 auto;	padding: 5px;-moz-border-radius: 3px;????border-radius: 3px;">
+<div style="display:inline-block; overflow: auto; width: 470px;" id="referenceOs" class="f2"><b>Reference OS : </b>{$referenceOs}</div><div style="display:inline-block; overflow: auto; width: 470px;" id="targetOs" class="f2"><b>Target OS : </b>{$targetOs}</div>
+<div style="display:inline-block; overflow: auto; width: 470px;" id="referenceBrowser" class="f2"><b>Reference Browser : </b>{$referenceBrowser}</div><div style="display:inline-block; overflow: auto; width: 470px;" id="targetBrowser" class="f2"><b>Target Browser : </b>{$targetBrowser}</div>
+<div style="display:inline-block; overflow: auto; width: 470px;" id="referenceFormFactor" class="f2"><b>Reference Form Factor : </b>{$formFactor}</div><div style="display:inline-block; overflow: auto; width: 470px;" id="targetFormFactor" class="f2"><b>Target Form Factor : </b>{$formFactor}</div>
+<div style="display: inline-block; overflow: auto; height: 600px; width: 470px;" id="ReferenceFrame"><img src="{$referenceImg}" id="referenceImgId" title="Reference" ></img></div>
+<div style="display: inline-block; overflow: auto; height: 600px; width: 470px;" id="TestFrame"><img src="{$comparableImg}" id="domImage" title="Test"></img></div>
+<div id="comparableImgVerId" name="{$comparableImgVer}"></div>
+<div id="comparableImgId" name="{$comparableImg}"></div>
+
+<div id="possibleReasons" align="middle" class="f5">
+<p class="b2">Above layout issues are identified on various parameters by OPTIK. They have occurred due to:</p>
+<table border="1">					
+	<tr>
+	    <th width="15 0px">Sr.</th>
+		<th width="15 0px">Color</th>
+		<th width="600px">Reason</th>									
+	</tr>		
+	
+	<tr align="center">
+	    <td><input style="display:inline-block;" type="radio" id="0" name="radio" onclick="initialImage();"></input></td>
+		<td>All</td>
+		<td align="middle">Consolidated dom differences</td>										
+	</tr>							
+	<tr>
+	    <td><input style="display:inline-block;" type="radio" id="1" name="radio" onclick="toggleDomImages('_PAR_EDG_MAT');"></input></td>
+		<td><hr align="middle" width="100px" size="0" style="display: block; border: 0; border-top: 5px solid red;"></td>
+		<td align="middle">Edges of parent element are not matching in target browser compared to reference browser</td>										
+	</tr>
+	<tr>
+	    <td><input style="display:inline-block;" type="radio" id="1" name="radio" onclick="toggleDomImages('_PAR_EDG_MIS');"></input></td>
+		<td><hr align="middle" width="100px" size="0" style="display: block; border: 0; border-top: 5px solid blue;"></td>
+		<td align="middle">Relative edges of parent element are missing in target browser compared to reference browser</td>										
+	</tr>
+    <tr>
+        <td><input style="display:inline-block;" type="radio" id="1" name="radio" onclick="toggleDomImages('_PAR_EDG_ADD');"></input></td>
+		<td><hr align="middle" width="100px" size="0" style="display: block; border: 0; border-top: 5px solid green;"></td>
+		<td align="middle">Relative edges of parent element are added in target browser compared to reference browser</td>										
+	</tr>
+	<tr>
+	    <td><input style="display:inline-block;" type="radio" id="1" name="radio" onclick="toggleDomImages('_SIB_MISS');"></input></td>
+		<td><hr align="middle" width="100px" size="0" style="display: block; border: 0; border-top: 5px solid yellow;"></td>
+		<td align="middle">Relative layout of sibling element are not matching in target browser compared to reference browser</td>										
+	</tr>
+	<tr>
+	    <td><input style="display:inline-block;" type="radio" id="1" name="radio" onclick="toggleDomImages('_TEXT_MIS');"></input></td>
+		<td><hr align="middle" width="100px" size="0" style="display: block; border: 0; border-top: 5px solid orange;"></td>
+		<td align="middle">Text mismatch in target browser compared to reference browser</td>										
+	</tr>
+	<tr>
+	    <td><input style="display:inline-block;" type="radio" id="1" name="radio" onclick="toggleDomImages('_TEXT_SIZ');"></input></td>
+		<td><hr align="middle" width="100px" size="0" style="display: block; border: 0; border-top: 5px solid pink;"></td>
+		<td align="middle">Text size mismatch in target browser compared to reference browser</td>										
+	</tr>
+	<tr>
+	    <td><input style="display:inline-block;" type="radio" id="1" name="radio" onclick="toggleDomImages('_DIM_MIS');"></input></td>
+		<td><hr align="middle" width="100px" size="0" style="display: block; border: 0; border-top: 5px solid cyan;"></td>
+		<td align="middle">Height or width mismatch in target browser compared to reference browser</td>										
+	</tr>
+</table>
+</div>
+
+<script type="text/javascript"> 
+$(document).ready(function(){
+$("#ReferenceFrame").scroll(function () {
+    	$("#TestFrame").scrollTop($("#ReferenceFrame").scrollTop());
+    	$("#TestFrame").scrollLeft($("#ReferenceFrame").scrollLeft());
+    });
+$("#TestFrame").scroll(function () { 
+    	$("#ReferenceFrame").scrollTop($("#TestFrame").scrollTop());
+    	$("#ReferenceFrame").scrollLeft($("#TestFrame").scrollLeft());
+    });
+
+});
+
+$(function() {
+		$( "#slider" ).slider({
+			value: 0,
+			min: 0,
+			max: 440,
+			step: 20,
+			slide: function( event, ui ) {
+				//$( "#amount" ).val( "$" + ui.value );
+				$('#container').css({ "width": 960 + ui.value + "px"});
+				$("#TestFrame").css({ "width": 470 + ui.value/2 + "px"});
+				$("#ReferenceFrame").css({ "width": 470 + ui.value/2 + "px"});
+				$("#referenceOs").css({ "width": 470 + ui.value/2 + "px"});
+				$("#targetOs").css({ "width": 470 + ui.value/2 + "px"});
+				$("#referenceBrowser").css({ "width": 470 + ui.value/2 + "px"});
+				$("#targetBrowser").css({ "width": 470 + ui.value/2 + "px"});
+				$("#referenceFormFactor").css({ "width": 470 + ui.value/2 + "px"});
+				$("#targetFormFactor").css({ "width": 470 + ui.value/2 + "px"});
+			}
+		});
+	});
+	
+	           function toggleDomImages(extension){
+                 var source = document.getElementById ( "comparableImgVerId" ).getAttribute("name");
+                 var newSource = source+extension+".jpg";
+				 
+				 var imageData = new Image();
+				 var isError = false;
+				 imageData.src = newSource;
+				  
+				  imageData.onload = function(){
+				 document.getElementById ( "domImage" ).setAttribute("src",newSource);
+			      };
+				  
+				  imageData.onerror = function(){
+				  var src = document.getElementById("referenceImgId").getAttribute("src");
+				  document.getElementById ( "domImage" ).setAttribute("src",src);
+			      };
+               }
+               
+               function clickDefault(){
+               document.getElementById("0").checked= true;
+               } 
+               
+               function initialImage(){
+                var newSource = document.getElementById ( "comparableImgId" ).getAttribute("name");
+                document.getElementById ( "domImage" ).setAttribute("src",newSource);
+               }
+	
+</script>
+
+</body>
+</html>
+{#}

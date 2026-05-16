@@ -1,0 +1,97 @@
+{#uiSummaryChunk}
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<link type="text/css" href="pages/css/themes/ui-lightness/jquery-ui-1.10.4.custom.css" rel="Stylesheet" />
+<link type="text/css" href="pages/css/myStyle.css" rel="Stylesheet" />
+<script type="text/javascript" src="pages/js/jquery-1.6.2.min.js"></script>
+<script type="text/javascript" src="pages/js/jquery-ui-1.10.4.custom.min.js"></script>
+<script type="text/javascript" src="pages/js/my.js"></script>
+</head>
+<script type="text/javascript">
+	$(document).ready(function() {
+		$("#tabs_environment,#tabs_plan,#tabs_set,#set_content_tabs").tabs({
+			selected : 0,
+			deselectable : true
+		});
+		$("button", ".btn").button();
+		$("button", ".plan_step_list").button();
+		$("#tabs_plan").hide();
+		$("#tabs_set").hide();
+		$("#dialog").dialog({
+			autoOpen : false,
+			modal : true,
+			buttons : {
+				Store : function() {
+					return;
+				}
+			},
+			dialogClass : 'f2',
+			resizable : true,
+			show : 'slide',
+			height : 120
+		});
+	});
+</script>
+
+<body>
+	<div class="page_container">
+		<div class="head">
+			<table width="100%">
+				<tr>
+					<td align="left"><img alt="Capgemini" src="pages/images/logo160.gif"></td>
+					<td style="padding-left:100px;"><img alt="Optik" src="pages/images/optik.png"></td>
+					<td align="right"><img style="padding-bottom:10px;" alt="TCOE" src="pages/images/TCOE.png"></td>
+				</tr>
+			</table>
+		</div>
+		<div class="content">
+			<table class="content_table" cellpadding="0" cellspacing="0">
+				<tr>
+					<td valign="top"><div class="right_content">
+							<div id="tabs_environment">
+								<ul>
+									<li><a href="#tabs-set-2" class="f2">Execution Report
+									</a></li>
+								</ul>
+								<div id="tabs-set-1" class="f2">
+									<div style="margin-top: 10px;">
+										<table id="set_table" width="100%" class="f2" cellpadding=""
+											cellspacing="10">
+											<tr>
+												<td><b>Batch Name</b></td>
+												<td><b>Batch Execution Date</b></td>
+												<td><b>Batch Start Time</b></td>
+												<td><b>Batch End Time</b></td>
+												<td><b>Batch Status</b></td>
+											</tr>
+											<tr class="list_table_tr">
+												<td>{$batchName}</td>
+												<td>{$batchDate}</td>
+												<td>{$batchStartTime}</td>
+												<td>{$batchEndTime}</td>
+												<td>{$batchStatus}</td>
+											</tr>										 
+											<tr class="list_table_tr">												
+												<td><b>ExcelSheet Name</b></td>
+												<td colspan="2"><b>Test Url Description</b></td>
+												<td><b>Results</b></td>
+											
+											</tr>
+												{.loop in $list as $item}	
+													<tr class="list_table_tr">{$item}</tr>
+												{/loop}
+										</table>
+									</div>
+								</div>
+							</div>
+						</div>
+					</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+</body>
+</html>
+{#}

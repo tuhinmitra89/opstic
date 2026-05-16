@@ -1,0 +1,23 @@
+{#browserMatrixChunk}
+<label class='col-sm-2 control-label' for='testcase'>Browser Selection</label>
+<div class='col-sm-10'>
+	<table class='table table-bordered' id='broswerRecordTable'>
+		<thead>
+			<tr>
+				<th>Browser</th>
+				<th>Version</th>
+				<th>Windows XP</th>
+				<th>Windows 7</th>
+				<th>Windows 8</th>
+				<th>Linux</th>
+				<th>Mac</th>
+			</tr>
+		</thead>
+		<tbody>
+			{.loop in $browserlist as $item}
+			<tr>{$item}</tr>
+			{/loop}
+		</tbody>
+	</table>
+</div>
+{#}

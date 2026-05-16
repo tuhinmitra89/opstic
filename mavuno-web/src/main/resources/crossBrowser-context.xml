@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:mvc="http://www.springframework.org/schema/mvc" 
+	xmlns:context="http://www.springframework.org/schema/context" 
+	xmlns:mongo="http://www.springframework.org/schema/data/mongo"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:aop="http://www.springframework.org/schema/aop"
+	xmlns:task="http://www.springframework.org/schema/task"
+	xsi:schemaLocation="
+           http://www.springframework.org/schema/beans     
+	        http://www.springframework.org/schema/beans/spring-beans.xsd
+	        http://www.springframework.org/schema/mvc 
+	        http://www.springframework.org/schema/mvc/spring-mvc.xsd
+	        http://www.springframework.org/schema/context 
+	        http://www.springframework.org/schema/context/spring-context.xsd
+	        http://www.springframework.org/schema/aop
+			http://www.springframework.org/schema/aop/spring-aop.xsd
+			http://www.springframework.org/schema/task
+			http://www.springframework.org/schema/task/spring-task.xsd">
+        
+	
+	<context:component-scan base-package="com.capgemini.ip.mavuno" />	
+
+	<bean id="taskExecutor" class="org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor">
+	  <property name="corePoolSize" value="25" />
+	  <property name="maxPoolSize" value="50" />
+	  <property name="queueCapacity" value="75" />
+	</bean>
+		
+	<import resource="classpath:/recordingBeans.xml" />	
+	<import resource="classpath:com/capgemini/ip/mavuno/logging/logging.xml" />
+	<import resource="classpath:/com/capgemini/ip/mavuno/beans/loginBeans.xml" />
+	<import resource="classpath:/executionBeans.xml" />
+	<import resource="classpath:/commonBeans.xml" />
+	<import resource="classpath:/mavuno-datasource.xml"/>
+		<import resource="classpath:/eventHandlerBeans.xml" />
+		<!-- <import resource="classpath:/jndi-lookup.xml" /> -->
+</beans>
